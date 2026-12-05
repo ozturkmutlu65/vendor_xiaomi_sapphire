@@ -1,3 +1,11 @@
+service vendor.qti.hardware.fm@1.0-service /vendor/bin/hw/vendor.qti.hardware.fm@1.0-service
+    class hal
+    user system
+    group system radio
+    capabilities NET_ADMIN NET_RAW
+    disabled
+    oneshot
+
 service fm_dl /vendor/bin/init.qti.fm.sh
     class late_start
     user system
