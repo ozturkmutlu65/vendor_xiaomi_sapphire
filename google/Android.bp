@@ -1,0 +1,55 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app_import {
+	name: "GoogleDialer",
+	owner: "google",
+	apk: "GoogleDialer.apk",
+	overrides: ["Dialer"],
+	required: ["privapp-permissions-google-dialer.xml"],
+	enforce_uses_libs: false,
+	preprocessed: true,
+	presigned: true,
+	dex_preopt: {
+		enabled: false,
+	},
+	privileged: true,
+	product_specific: true,
+}
+
+// GitHub takes no files over 100 MB
+genrule {
+	name: "GoogleMessages_apk",
+	srcs: [
+		"Messages.apk.part00",
+		"Messages.apk.part01",
+		"Messages.apk.part02",
+	],
+	out: ["GoogleMessages.apk"],
+	cmd: "cat $(in) > $(out)",
+}
+
+android_app_import {
+	name: "GoogleMessages",
+	owner: "google",
+	apk: ":GoogleMessages_apk",
+	overrides: ["messaging"],
+	enforce_uses_libs: false,
+	preprocessed: true,
+	presigned: true,
+	dex_preopt: {
+		enabled: false,
+	},
+	privileged: true,
+	product_specific: true,
+}
+
+prebuilt_etc {
+	name: "privapp-permissions-google-dialer.xml",
+	src: "privapp-permissions-google-dialer.xml",
+	sub_dir: "permissions",
+	product_specific: true,
+}
